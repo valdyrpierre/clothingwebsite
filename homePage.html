@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+       <header>
+         <h1>Lazarus</h1>
+    <p class="tagline">risen from the darkness</p>
+    <img src="logo.JPG" alt="Lazarus Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        </header>
+        <main>
+            <h2>Welcome to Lazarus</h2>
+            <p>We are glad to have you here. Shop our latest clothing collection.</p>
+
+            <section id="hoodies">
+
+                <h3>Hoodies</h3>
+                <p>Check out our latest hoodies collection.</p>
+                <div class="main-gallery">
+                        <div class="product-card">
+                            <div style="position:relative; display:inline-block;">
+                                <div id="flashy-effect" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:2; width:320px; height:420px; border-radius:24px; background: radial-gradient(circle at 60% 40%, #fff6 0%, #fff0 70%); opacity:0; transition:opacity 0.5s;"></div>
+                                <img id="hoodie-img" src="hoodie1front.JPG" alt="Front picture of the hoodie" class="product-img" style="position:relative; z-index:1;">
+                                <button id="toggle-arrow" style="position:absolute; right:-50px; top:50%; transform:translateY(-50%); background:linear-gradient(135deg,#fff 60%,#ff00cc 100%); color:#111; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; cursor:pointer; box-shadow:0 4px 16px #ff00cc88, 0 2px 8px #fff2; transition:box-shadow 0.3s, background 0.3s;">&#8594;</button>
+                            </div>
+                            <div style="margin-top:1.2rem;">
+                                <p style="font-size:1.1rem; margin:0.5rem 0; color:#ff00cc; font-weight:700;">Limited Edition Drop!</p>
+                                <ul style="text-align:left; max-width:300px; margin:0 auto 1rem auto; color:#eee; font-size:1rem;">
+                                    <li>Ultra-soft cotton blend</li>
+                                    <li>Signature Lazarus embroidery</li>
+                                    <li>Unisex fit for everyday comfort</li>
+                                    <li>Available in S, M, L</li>
+                                    <li>Fast shipping worldwide</li>
+                                </ul>
+                            </div>
+                            <p style="font-size:1.2rem; margin:1rem 0 0.5rem 0;">Price: <strong>$50</strong></p>
+                            <form action="cart.html" method="post">
+                                <label for="size">Choose a size:</label>
+                                <select id="size" name="size">
+                                    <option value="small">Small</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="large">Large</option>
+                                </select>
+                                <button type="submit" class="shop-btn">Add to Cart</button>
+                            </form>
+                        </div>
+                </div>
+                </section>
+                <!-- Glowing particles for background -->
+            <div class="bg-particle" style="width:60px; height:60px; background:#fff; left:10vw; top:20vh;"></div>
+            <div class="bg-particle" style="width:40px; height:40px; background:#fff; left:80vw; top:30vh;"></div>
+            <div class="bg-particle" style="width:80px; height:80px; background:#fff; left:50vw; top:80vh;"></div>
+            <div class="bg-particle" style="width:30px; height:30px; background:#fff; left:70vw; top:70vh;"></div>
+                <footer>
+                    &copy; 2025 Lazarus. Everyday Wear for Everyone.
+                </footer>
+                <script>
+                const hoodieImg = document.getElementById('hoodie-img');
+                const toggleArrow = document.getElementById('toggle-arrow');
+                const flashyEffect = document.getElementById('flashy-effect');
+                let showingFront = true;
+                toggleArrow.addEventListener('click', function() {
+                    // Flashy effect
+                    flashyEffect.style.opacity = '1';
+                    setTimeout(() => flashyEffect.style.opacity = '0', 500);
+                    // Toggle image
+                    if (showingFront) {
+                        hoodieImg.src = 'hoodie1back.JPG';
+                        hoodieImg.alt = 'Back picture of the hoodie';
+                    } else {
+                        hoodieImg.src = 'hoodie1front.JPG';
+                        hoodieImg.alt = 'Front picture of the hoodie';
+                    }
+                    showingFront = !showingFront;
+                });
+                // Arrow hover effect
+                toggleArrow.addEventListener('mouseenter', function() {
+                    toggleArrow.style.background = 'linear-gradient(135deg,#ff00cc 60%,#fff 100%)';
+                    toggleArrow.style.boxShadow = '0 8px 32px #ff00ccbb, 0 2px 8px #fff2';
+                });
+                toggleArrow.addEventListener('mouseleave', function() {
+                    toggleArrow.style.background = 'linear-gradient(135deg,#fff 60%,#ff00cc 100%)';
+                    toggleArrow.style.boxShadow = '0 4px 16px #ff00cc88, 0 2px 8px #fff2';
+                });
+                </script>
+
+            </section>
+        </main>
+    </body>
+</html>
